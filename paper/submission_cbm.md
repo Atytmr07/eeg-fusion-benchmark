@@ -43,7 +43,7 @@ Writing – review and editing.
 Supervision, Project administration, Writing – original draft, Writing – review and
 editing.
 
-**Zakaria Djebbara:** Writing – review and editing.
+**Zakaria Djebbara:** Methodology, Writing – review and editing.
 
 ### Ethics statement
 
