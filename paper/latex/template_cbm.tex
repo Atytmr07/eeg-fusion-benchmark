@@ -75,6 +75,10 @@
 \hypersetup{pdftitle={$title-meta$}, pdfauthor={Emre Atay Tümer, Hasan Berk Berber, Sevgi Şengül Ayan, Zakaria Djebbara}}
 
 \journal{Computers in Biology and Medicine}
+% No 'Preprint submitted to' footer on the title page; it overlapped the e-mail footnote.
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty\let\@oddfoot\@empty\let\@evenfoot\@oddfoot}
+\makeatother
 
 \begin{document}
 \linenumbers
