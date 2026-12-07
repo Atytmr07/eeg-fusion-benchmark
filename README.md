@@ -8,7 +8,7 @@ subject-out evaluation on CHB-MIT (Shoeb 2009) and Siena (Detti et al. 2020), an
 training on CHB-MIT with testing on Siena. An earlier stage of the project used the Bonn
 dataset (Andrzejak et al. 2001).
 
-**Status:** manuscript in preparation (`paper/manuscript_v2.md`). Please cite this
+**Status:** manuscript under peer review (`paper/manuscript_v2.md`). Please cite this
 repository (see [Citation](#citation)) until the paper is published.
 
 ## Research questions
@@ -38,7 +38,7 @@ repository (see [Citation](#citation)) until the paper is published.
 | Document | Contents |
 |---|---|
 | [`docs/PIPELINE.md`](docs/PIPELINE.md) | **Start here.** End to end pipeline and methodology: data, preprocessing, models, parameter matching, training, evaluation, statistics, reproducibility, how to reproduce each result, known issues |
-| [`paper/manuscript_v2.md`](paper/manuscript_v2.md) | Manuscript draft (multiverse study) |
+| [`paper/manuscript_v2.md`](paper/manuscript_v2.md) | Manuscript (multiverse study) |
 | [`docs/SIENA.md`](docs/SIENA.md) | Siena Scalp EEG: download, harmonisation to the CHB-MIT form, the six seizure-list decisions |
 | [`docs/MULTIVERSE.md`](docs/MULTIVERSE.md) | Multiverse analysis: every statistic, its outputs and its synthetic validation |
 | [`docs/EVENTS.md`](docs/EVENTS.md) | Seizure-level metrics, fixed before the multiverse runs |
