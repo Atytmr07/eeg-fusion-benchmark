@@ -255,7 +255,7 @@ def stats() -> None:
                 b["equivalent_005"] = bool(b["delta_min"] <= 0.05)
             tests += block
     s, t = pd.DataFrame(summ), pd.DataFrame(tests)
-    s.round(4).to_csv(OUT / "summary.csv", index=False)
+    s.round(6).to_csv(OUT / "summary.csv", index=False)
     t.round(4).to_csv(OUT / "tests.csv", index=False)
     wide = s.assign(v=s["mean"].map("{:.3f}".format) + " (" + s["sd"].map("{:.3f}".format) + ")")
     wide = wide.pivot(index="model", columns=["dataset", "pipeline", "metric"], values="v")
