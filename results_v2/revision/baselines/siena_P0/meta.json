@@ -1,0 +1,233 @@
+{
+  "dataset": "siena",
+  "pipeline": {
+    "name": "P0",
+    "band": null,
+    "notch_hz": null,
+    "ica": null,
+    "reject": false,
+    "norm": "window",
+    "signal_tag": ""
+  },
+  "grids": {
+    "lr_tuned": [
+      {
+        "C": 0.0001
+      },
+      {
+        "C": 0.00031622776601683794
+      },
+      {
+        "C": 0.001
+      },
+      {
+        "C": 0.0031622776601683794
+      },
+      {
+        "C": 0.01
+      },
+      {
+        "C": 0.03162277660168379
+      },
+      {
+        "C": 0.1
+      },
+      {
+        "C": 0.31622776601683794
+      },
+      {
+        "C": 1.0
+      },
+      {
+        "C": 3.1622776601683795
+      },
+      {
+        "C": 10.0
+      },
+      {
+        "C": 31.622776601683793
+      }
+    ],
+    "svm": [
+      {
+        "C": 0.1,
+        "gamma": 0.0007936507936507937
+      },
+      {
+        "C": 0.1,
+        "gamma": 0.0023809523809523807
+      },
+      {
+        "C": 0.1,
+        "gamma": 0.007936507936507936
+      },
+      {
+        "C": 1.0,
+        "gamma": 0.0007936507936507937
+      },
+      {
+        "C": 1.0,
+        "gamma": 0.0023809523809523807
+      },
+      {
+        "C": 1.0,
+        "gamma": 0.007936507936507936
+      },
+      {
+        "C": 10.0,
+        "gamma": 0.0007936507936507937
+      },
+      {
+        "C": 10.0,
+        "gamma": 0.0023809523809523807
+      },
+      {
+        "C": 10.0,
+        "gamma": 0.007936507936507936
+      },
+      {
+        "C": 100.0,
+        "gamma": 0.0007936507936507937
+      },
+      {
+        "C": 100.0,
+        "gamma": 0.0023809523809523807
+      },
+      {
+        "C": 100.0,
+        "gamma": 0.007936507936507936
+      }
+    ],
+    "rf": [
+      {
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      {
+        "min_samples_leaf": 1,
+        "max_features": 0.2
+      },
+      {
+        "min_samples_leaf": 1,
+        "max_features": 0.4
+      },
+      {
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      {
+        "min_samples_leaf": 5,
+        "max_features": 0.2
+      },
+      {
+        "min_samples_leaf": 5,
+        "max_features": 0.4
+      },
+      {
+        "min_samples_leaf": 10,
+        "max_features": "sqrt"
+      },
+      {
+        "min_samples_leaf": 10,
+        "max_features": 0.2
+      },
+      {
+        "min_samples_leaf": 10,
+        "max_features": 0.4
+      },
+      {
+        "min_samples_leaf": 20,
+        "max_features": "sqrt"
+      },
+      {
+        "min_samples_leaf": 20,
+        "max_features": 0.2
+      },
+      {
+        "min_samples_leaf": 20,
+        "max_features": 0.4
+      }
+    ],
+    "xgb": [
+      {
+        "max_depth": 2,
+        "learning_rate": 0.03,
+        "n_estimators": 200
+      },
+      {
+        "max_depth": 2,
+        "learning_rate": 0.03,
+        "n_estimators": 600
+      },
+      {
+        "max_depth": 2,
+        "learning_rate": 0.1,
+        "n_estimators": 200
+      },
+      {
+        "max_depth": 2,
+        "learning_rate": 0.1,
+        "n_estimators": 600
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.03,
+        "n_estimators": 200
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.03,
+        "n_estimators": 600
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "n_estimators": 200
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "n_estimators": 600
+      },
+      {
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "n_estimators": 200
+      },
+      {
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "n_estimators": 600
+      },
+      {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "n_estimators": 200
+      },
+      {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "n_estimators": 600
+      }
+    ]
+  },
+  "seeds": 5,
+  "folds": 14,
+  "shallow_max_abs_f1_diff_from_stored": 0.0,
+  "env": {
+    "python": "3.12.13",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "arm",
+    "cpu_count": 10,
+    "omp_num_threads": null,
+    "mkl_num_threads": null,
+    "torch": "2.8.0",
+    "numpy": "1.26.4",
+    "scipy": "1.16.1",
+    "sklearn": "1.7.2",
+    "torch_num_threads_effective": 4,
+    "torch_num_interop_threads": 10,
+    "xgboost": "3.5.0"
+  },
+  "elapsed_s": 500.8
+}
