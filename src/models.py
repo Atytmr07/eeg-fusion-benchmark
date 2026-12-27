@@ -202,6 +202,10 @@ class EarlyFusion(nn.Module):
 # total parameter count as the two-branch fusion models (see report_params).
 WIDE_WIDTH_1D = 34
 WIDE_WIDTH_2D = 30
+# Branches of the parameter-matched score fusion: together 102,859 parameters with 18
+# channels, against 102,547 to 102,921 for the joint models.
+MATCHED_WIDTH_1D = 23
+MATCHED_WIDTH_2D = 20
 
 
 def build(name: str, ncls: int, dim: int = 128, p_drop: float = 0.3,
@@ -219,6 +223,10 @@ def build(name: str, ncls: int, dim: int = 128, p_drop: float = 0.3,
         return Unimodal1D(dim, ncls, p_drop, width=WIDE_WIDTH_1D, in_ch=in_ch)
     if name == "spec2d_wide":
         return Unimodal2D(dim, ncls, p_drop, width=WIDE_WIDTH_2D, in_ch=in_ch)
+    if name == "raw1d_matched":
+        return Unimodal1D(dim, ncls, p_drop, width=MATCHED_WIDTH_1D, in_ch=in_ch)
+    if name == "spec2d_matched":
+        return Unimodal2D(dim, ncls, p_drop, width=MATCHED_WIDTH_2D, in_ch=in_ch)
     if name == "late":
         return LateFusion(dim, ncls, p_drop, budget=b, in_ch=in_ch)
     if name == "gated":
