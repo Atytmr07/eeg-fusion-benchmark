@@ -1,0 +1,41 @@
+{
+ "repeat": 3,
+ "lr": 0.001,
+ "wd": 0.0001,
+ "device": "cuda",
+ "epochs": 60,
+ "n_train": 4220,
+ "n_val": 1545,
+ "val_subjects": [
+  "chbmit_chb10",
+  "chbmit_chb15",
+  "chbmit_chb16",
+  "chbmit_chb17"
+ ],
+ "n_train_subjects": 18,
+ "test_subjects": [
+  "chbmit_chb12"
+ ],
+ "models": {
+  "raw1d_matched": {
+   "best_epoch": 23,
+   "epochs_run": 36,
+   "val_f1": 0.8344917170486073,
+   "sec": 28.5,
+   "params": 52573
+  },
+  "spec2d_matched": {
+   "best_epoch": 11,
+   "epochs_run": 24,
+   "val_f1": 0.6439918864097363,
+   "sec": 16.6,
+   "params": 50286
+  },
+  "score": {
+   "blend_w": 0.775,
+   "val_f1": 0.8402103559870551,
+   "sec": 45.1,
+   "params": 102859
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "repeat": 3,
+ "lr": 0.001,
+ "wd": 0.0001,
+ "device": "cuda",
+ "epochs": 60,
+ "n_train": 1135,
+ "n_val": 390,
+ "val_subjects": [
+  "siena_PN10",
+  "siena_PN11",
+  "siena_PN16"
+ ],
+ "n_train_subjects": 10,
+ "test_subjects": [
+  "siena_PN09"
+ ],
+ "models": {
+  "raw1d_matched": {
+   "best_epoch": 5,
+   "epochs_run": 20,
+   "val_f1": 0.6771523178807948,
+   "sec": 7.1,
+   "params": 52573
+  },
+  "spec2d_matched": {
+   "best_epoch": 16,
+   "epochs_run": 29,
+   "val_f1": 0.7237308146399055,
+   "sec": 9.6,
+   "params": 50286
+  },
+  "score": {
+   "blend_w": 0.42500000000000004,
+   "val_f1": 0.744751931699407,
+   "sec": 16.7,
+   "params": 102859
+  }
+ }
+}
