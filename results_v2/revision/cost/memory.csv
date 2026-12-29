@@ -1,0 +1,10 @@
+model,train_b32_mb,infer_b1_mb,infer_b256_mb
+raw1d,66.9,1.5,188.1
+spec2d,22.7,1.3,152.0
+raw1d_wide,132.2,2.4,326.0
+spec2d_wide,34.9,2.9,230.4
+late,74.9,1.4,188.1
+gated,74.9,1.3,188.1
+attention,74.9,1.3,188.1
+early,38.2,2.5,246.1
+score,67.4,1.2,188.2

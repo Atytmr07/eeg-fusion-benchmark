@@ -1,0 +1,40 @@
+{
+  "window": [
+    18,
+    2560
+  ],
+  "n_train_windows": 4560,
+  "rounds": 5,
+  "quick": false,
+  "devices": [
+    "cpu",
+    "cuda"
+  ],
+  "threads": [
+    1,
+    16
+  ],
+  "cuda_device": "NVIDIA GeForce RTX 5070",
+  "gpu_before": "NVIDIA GeForce RTX 5070, 591.44, 0 %, 796 MiB, 12227 MiB",
+  "round_spread_above_20_percent": [
+    "cpu t1 b256 early",
+    "cpu t16 b256 gated",
+    "cpu t1 b32 attention",
+    "cpu t16 b32 spec2d_wide"
+  ],
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+    "cpu_count": 64,
+    "omp_num_threads": null,
+    "mkl_num_threads": null,
+    "torch": "2.8.0+cu128",
+    "numpy": "1.26.4",
+    "scipy": "1.16.1",
+    "sklearn": "1.7.2",
+    "torch_num_threads_effective": 16,
+    "torch_num_interop_threads": 32
+  },
+  "elapsed_s": 688.8
+}

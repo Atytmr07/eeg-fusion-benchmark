@@ -1,0 +1,31 @@
+{
+  "recordings": 683,
+  "windows": 352742,
+  "ictal_windows": 1276,
+  "folds": 23,
+  "max_feature_diff_from_corpus": 7.646160895546927e-07,
+  "max_prediction_diff_from_stored": {
+    "shallow": 2.979559154958622e-08,
+    "lr_inner": 2.9791927813604957e-08,
+    "lr_tuned": 2.9785532040804696e-08,
+    "svm": 2.9766160758448734e-08,
+    "rf": 2.9801652146055346e-08,
+    "xgb": 0.0
+  },
+  "passed": true,
+  "env": {
+    "python": "3.12.13",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "arm",
+    "cpu_count": 10,
+    "omp_num_threads": null,
+    "mkl_num_threads": null,
+    "torch": "2.8.0",
+    "numpy": "1.26.4",
+    "scipy": "1.16.1",
+    "sklearn": "1.7.2",
+    "torch_num_threads_effective": 4,
+    "torch_num_interop_threads": 10
+  },
+  "elapsed_s": 374.0
+}

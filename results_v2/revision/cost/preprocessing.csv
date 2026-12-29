@@ -1,0 +1,7 @@
+device,threads,step,ms_median,ms_q25,ms_q75,ms_p95,n,round_spread
+cpu,1,deep models: z-score + log-STFT,1.0386,1.0314,1.1423,1.4191,500,0.3262
+cpu,1,logvar: features + classifier,0.8424,0.8393,0.8846,1.0934,500,0.0023
+cpu,1,shallow: features + classifier,3.6822,3.6155,3.8546,4.1363,500,0.014
+cpu,16,deep models: z-score + log-STFT,1.0437,1.0182,1.2377,1.4905,500,0.4498
+cpu,16,logvar: features + classifier,0.8355,0.8325,0.8815,1.177,500,0.0445
+cpu,16,shallow: features + classifier,3.6696,3.594,3.8602,4.1056,500,0.0059
