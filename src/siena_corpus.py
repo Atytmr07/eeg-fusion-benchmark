@@ -76,10 +76,8 @@ def build_corpus(subjects: list[str] | None = None, win_s: float = 10.0,
     """
     decisions = dict(DECISIONS if decisions is None else decisions)
     check_decisions(decisions)
-    subs = subjects or available_subjects()
-    if not subs:
-        raise RuntimeError(f"no Siena recordings under {SIENA_ROOT}; download with "
-                           f"python -m src.siena_download")
+    # Without the recordings (cache-only use) fall back to all subjects, as for CHB-MIT.
+    subs = subjects or available_subjects() or list(SUBJECTS)
     subset = "" if sorted(subs) == sorted(SUBJECTS) else \
         f"-{zlib.crc32(' '.join(sorted(subs)).encode()):08x}"
     tag = (f"w{win_s:g}_s{(stride_s or win_s):g}_n{neg_per_pos:g}"
