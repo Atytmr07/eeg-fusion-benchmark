@@ -1,0 +1,11 @@
+{
+  "compared_with_submitted": 575,
+  "event_counts_differ": 0,
+  "detected_differ": 0,
+  "false_alarms_differ": 77,
+  "largest_false_alarm_difference": 2,
+  "false_alarms_total": [
+    150863,
+    150861
+  ]
+}

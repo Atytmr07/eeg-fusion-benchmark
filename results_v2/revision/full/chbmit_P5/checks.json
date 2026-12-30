@@ -1,0 +1,8 @@
+{
+  "recordings": 683,
+  "windows": 352742,
+  "ictal_windows": 1276,
+  "windows_after_limit_dropped": 0,
+  "logistic_regression_max_diff_from_saved": 0.018987436080673215,
+  "score_fusion_max_diff_from_saved": 0.0
+}

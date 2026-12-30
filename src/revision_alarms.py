@@ -27,8 +27,11 @@ them.
 
 Usage:  python -m src.revision_alarms --self-test
         python -m src.revision_alarms --dataset siena --pipeline P1 [--jobs 3]
+Where the window probabilities were stored for the test persons only (P2 to P5), no threshold
+can be chosen; only the prespecified 0.5 is then evaluated with each rule (counts.csv.gz, froc.csv, fixed.csv, pairs_fixed.csv, checks.json).
 Output: results_v2/revision/alarms/<dataset>_<pipeline>/ (counts.csv.gz, fixed.csv, froc.csv,
         targets_perperson.csv (with the chosen thresholds), targets.csv, latency.csv, pairs.csv,
+        pairs_fixed.csv,
         checks.json)
 """
 from __future__ import annotations
@@ -49,7 +52,7 @@ from .chbmit_run import inner_split
 from .chbmit_stats import FUSION, ratios
 from .config import RESULTS_ROOT
 from .datasets import corpus_builder
-from .preprocess import PIPELINES
+from .preprocess import PIPELINES, artifact_mask
 from .run_queue import tag_for
 from .siena import SUBJECTS
 from .stats import corrected_ttest, holm
@@ -183,11 +186,31 @@ def self_test() -> None:
     print("self-test passed: 1500 recordings scored as by the SzCORE library")
 
 
+def fixed_pairs(t: pd.DataFrame) -> pd.DataFrame:
+    """Operator pairs at the prespecified threshold of 0.5, per rule and metric: corrected
+    paired test over persons (seed sets averaged), Holm over the ten pairs. t: counts of the
+    test persons at 0.5, one row per fold, seed set, model and rule."""
+    t = t.assign(sensitivity=t.detected / t.events, fa_per_hour=t.false_alarms / t.hours)
+    pp = t.groupby(["rule", "model", "fold"])[["sensitivity", "fa_per_hour"]].mean()
+    tests = []
+    for rule in RULES:
+        for metric in ("sensitivity", "fa_per_hour"):
+            v = pp.loc[rule][metric].unstack("model")
+            block = [{"threshold": 0.5, "rule": rule, "metric": metric, "a": a, "b": b,
+                      "mean_diff": (v[a] - v[b]).mean(),
+                      "p": corrected_ttest(v[a].values, v[b].values, ratios(len(v))[0])[1]}
+                     for a, b in combinations(FUSION, 2)]
+            for q, h in zip(block, holm(np.array([q["p"] for q in block]))):
+                q["p_holm"] = float(h)
+            tests += block
+    return pd.DataFrame(tests)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--dataset", choices=["chbmit", "siena"])
-    ap.add_argument("--pipeline", default="P1", choices=["P0", "P1"])
+    ap.add_argument("--pipeline", default="P1", choices=list(PIPELINES))
     ap.add_argument("--jobs", type=int, default=3)
     args = ap.parse_args()
     if args.self_test:
@@ -198,15 +221,23 @@ def main() -> None:
         raise SystemExit(f"{src} is not complete")
     meta = json.loads((src / "meta.json").read_text(encoding="utf-8"))
     files = sorted(src.glob("*.npz"))
-    if meta["test_only"] or len(files) != meta["recordings"]:
-        raise SystemExit("needs all recordings with the validation persons")
+    if len(files) != meta["recordings"]:
+        raise SystemExit("needs all recordings")
 
     d = corpus_builder(ds)(subjects=list(CASES if ds == "chbmit" else SUBJECTS), verbose=False,
                            signal_fn=pipe.apply_signal if pipe.has_signal_steps else None,
                            signal_tag=pipe.signal_tag)
+    # P4: the same training windows are left out as in the submitted analysis (rule on the
+    # unfiltered signal); test and validation windows are all kept.
+    ok = np.ones(len(d["y"]), bool)
+    if pipe.reject:
+        ok = ~artifact_mask(corpus_builder(ds)(
+            subjects=list(CASES if ds == "chbmit" else SUBJECTS), verbose=False)["X"])
+        print(f"{int((~ok).sum())} windows not used for training")
     F, y, group, clfs, person = shallow_features(d["X"]), d["y"], d["group"], {}, {}
     for fi, (_, tr, te) in enumerate(leave_one_subject_out(group)):
         inner = inner_split(group, tr, y)[0]
+        inner = inner[ok[inner]]
         clfs[fi], person[fi] = baselines.make_clf().fit(F[inner], y[inner]), str(group[te][0])
     del d
     runs = [RESULTS_ROOT / ds / tag_for(pipe.name, r, "cuda") for r in range(5)]
@@ -228,7 +259,8 @@ def main() -> None:
     num = ["events", "detected", "false_alarms", "hours"]
     test = c[c.is_test].groupby(key)[num].sum()
     val = c[~c.is_test].groupby(key)[num].sum()
-    allc = pd.concat({"test": test, "validation": val}, names=["part"]).reset_index()
+    parts = {"test": test} if meta["test_only"] else {"test": test, "validation": val}
+    allc = pd.concat(parts, names=["part"]).reset_index()
     allc.insert(6, "threshold", GRID[allc.pop("g")])
     allc.to_csv(out / "counts.csv.gz", index=False)
 
@@ -256,6 +288,13 @@ def main() -> None:
     froc.insert(2, "threshold", GRID[froc.pop("g")])
     froc.to_csv(out / "froc.csv", index=False)
     froc[froc.threshold == 0.5].to_csv(out / "fixed.csv", index=False)
+    fixed_pairs(test.xs(g05, level="g").reset_index()).to_csv(out / "pairs_fixed.csv", index=False)
+    if meta["test_only"]:
+        # No predictions for the validation persons, so no threshold can be chosen
+        (out / "checks.json").write_text(json.dumps(checks, indent=2), encoding="utf-8")
+        print(json.dumps(checks))
+        print(froc[froc.threshold == .5].round(3).to_string(index=False))
+        return
 
     # Threshold per fold, seed set, model and rule, from the validation persons
     val = val.assign(fa=val.false_alarms / val.hours)

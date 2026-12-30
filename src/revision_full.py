@@ -34,7 +34,7 @@ from .chbmit_corpus import CASES, leave_one_subject_out
 from .chbmit_stats import FUSION, ratios
 from .config import RESULTS_ROOT
 from .datasets import corpus_builder
-from .preprocess import PIPELINES
+from .preprocess import PIPELINES, artifact_mask
 from .run_queue import tag_for
 from .siena import SUBJECTS
 from .stats import corrected_ttest, holm
@@ -67,8 +67,6 @@ def main() -> None:
     ap.add_argument("--pipeline", default="P1", choices=list(PIPELINES))
     args = ap.parse_args()
     ds, pipe = args.dataset, PIPELINES[args.pipeline].for_dataset(args.dataset)
-    if pipe.reject:
-        raise SystemExit("P4: the refit of the logistic regression needs its rejection step")
     src = PROBS / f"{ds}_{pipe.name}"
     if not (src / "meta.json").exists():
         raise SystemExit(f"{src} is not complete")
@@ -80,6 +78,13 @@ def main() -> None:
     d = corpus_builder(ds)(subjects=list(CASES if ds == "chbmit" else SUBJECTS), verbose=False,
                            signal_fn=pipe.apply_signal if pipe.has_signal_steps else None,
                            signal_tag=pipe.signal_tag)
+    # P4: the same training windows are left out as in the submitted analysis (rule on the
+    # unfiltered signal); test and validation windows are all kept.
+    ok = np.ones(len(d["y"]), bool)
+    if pipe.reject:
+        ok = ~artifact_mask(corpus_builder(ds)(
+            subjects=list(CASES if ds == "chbmit" else SUBJECTS), verbose=False)["X"])
+        print(f"{int((~ok).sum())} windows not used for training")
     y, group, case = d["y"], d["group"], d["subject"].astype(str)
     F = shallow_features(d["X"])
     runs = [RESULTS_ROOT / ds / tag_for(pipe.name, r, "cuda") for r in range(5)]
@@ -107,6 +112,7 @@ def main() -> None:
         person = str(group[te][0])
         yf, cf, Ff = (np.concatenate([t[i] for t in test[fi]]) for i in range(3))
         P = np.concatenate([t[3] for t in test[fi]], axis=2)
+        tr = tr[ok[tr]]
         clf = baselines.make_clf().fit(F[tr], y[tr])
         w = np.empty(len(te))
         for c in set(case[te]):
